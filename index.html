@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="../asset/icon/fontawesome-free-7.1.0-web/css/all.min.css">
+  <link rel="stylesheet" href="CSS/main.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="JS/main.js" type="module"></script>
+</head>
+
+<body>
+
+  <!--=============THANH TOP===============-->
+  <header class="top-bar header">
+    <a href="#home" class="logo">
+      <img src="../asset/logo/z7206815200128_520ce9fd33aea1154cb012248793b3de.jpg" alt="Logo">
+    </a>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Bạn muốn mua gì?">
+      <button id="search-btn"><i class="fa fa-search"></i></button>
+    </div>
+    <div class="action">
+      <div class="user-name" tabindex="0">
+        <i class="fa-solid fa-user" id="icon"></i>
+        <span class="username">Đăng nhập</span>
+      </div>
+      <div class="icons">
+        <i class="fa fa-bell" id="icon"></i>
+        <!--giỏ hàng-->
+        <div class="cart-wrapper">
+          <i class="fa fa-shopping-cart" id="icon-cart"></i>
+          <div class="cart-popup" id="cart-popup">
+            <div class="cart-header">Sản phẩm đã thêm</div>
+            <div class="cart-items-list" id="cart-items-list">
+              <p class="cart-empty-msg" id="cart-empty-msg">Giỏ hàng của bạn trống.</p>
+            </div>
+            <div class="cart-footer">
+              <button class="view-cart-btn">Xem giỏ hàng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-overlay" id="toast-overlay">
+      <div class="toast-message" id="toast-message">
+        <div class="toast-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <p class="toast-text" id="toast-text-content">
+          Sản phẩm đã được thêm vào Giỏ hàng!
+        </p>
+      </div>
+    </div>
+    <!--Popup option cho đăng nhập, đăng ký-->
+    <div class="overlay" id="overlay-Popup">
+      <div class="popup-content">
+        <h1 class="style">Xin chào!</h1>
+        <div class="option">
+          <span class="text style">Đăng nhập</span>
+          <span class="text style">Đăng ký</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!--=============NỘI DUNG CHÍNH===============-->
+  <main class="container-main">
+
+
+    <!--=============HOME===============-->
+    <section class="Home">
+      <!-- Carousel Quảng Cáo -->
+      <div class="carousel-container">
+        <div class="carousel" id="carousel">
+          <!-- Slide 1: iPhone 17 -->
+          <div class="carousel-slide">
+            <img src="../asset/Images/banner/690x300_iPhone_17_Pro_Opensale_v3.webp"
+              alt="iPhone 17 - Bù thật ít. Đổi thật nhanh">
+          </div>
+
+          <!-- Slide 2: iPhone Air -->
+          <div class="carousel-slide">
+            <img src="../asset/Images/banner/honor-magic-v5-home.webp" alt="iPhone Air - Bù thật ít. Đổi thật nhanh">
+          </div>
+
+          <!-- Slide 3: HONOR Magic V5 -->
+          <div class="carousel-slide">
+            <img src="../asset/Images/banner/s25-home-1025.webp" alt="HONOR Magic V5 - AI | ĐẲNG CẤP GẬP TOÀN DIỆN">
+          </div>
+
+          <!-- Slide 4: Galaxy S25 Ultra 5G -->
+          <div class="carousel-slide">
+            <img src="../asset/Images/banner/xiaomi-15t-5g-home-0925.webp" alt="Galaxy S25 Ultra 5G">
+          </div>
+
+          <!-- Slide 5: Xiaomi 15T Series -->
+          <div class="carousel-slide">
+            <img src="../asset/Images/banner/690x300_iPhone_Air_opensale_v3.webp"
+              alt="Xiaomi 15T Series - CO-ENGINEERED WITH">
+          </div>
+        </div>
+        <!-- Nút điều hướng -->
+        <button class="carousel-btn prev-btn" id="prevBtn">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next-btn" id="nextBtn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Chỉ số slide -->
+        <div class="carousel-indicators" id="indicators">
+          <div class="indicator active" data-index="0"></div>
+          <div class="indicator" data-index="1"></div>
+          <div class="indicator" data-index="2"></div>
+          <div class="indicator" data-index="3"></div>
+          <div class="indicator" data-index="4"></div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc sản phẩm -->
+      <div class="filter-bar">
+        <div class="brand-filter">
+          <!-- Nút mở bộ lọc -->
+          <button id="openFilter" class="filter-btn ">
+            <i class="fa fa-filter"></i> Lọc
+          </button>
+          <!-- Các nút hãng -->
+          <button class="brand-btn filter-btn  active" data-brand="all">Tất cả</button>
+          <button class="brand-btn filter-btn " data-brand="samsung">Samsung</button>
+          <button class="brand-btn filter-btn " data-brand="iphone">iPhone</button>
+          <button class="brand-btn filter-btn " data-brand="xiaomi">Xiaomi</button>
+          <button class="brand-btn filter-btn " data-brand="oppo">Oppo</button>
+          <button class="brand-btn filter-btn " data-brand="vivo">Vivo</button>
+          <button class="brand-btn filter-btn " data-brand="realme">Realme</button>
+          <button class="brand-btn filter-btn " data-brand="honor">Honor</button>
+          <button class="brand-btn filter-btn " data-brand="sony">Sony</button>
+        </div>
+      </div>
+      <!-- ========== POPUP LỌC ========== -->
+      <div class="filter-popup" id="filterPopup">
+        <div class="filter-content">
+          <h2>Bộ lọc sản phẩm</h2>
+          <button class="close-filter" id="closeFilter">&times;</button>
+
+          <!--Lọc theo tên-->
+          <div class="filter-section">
+            <h3>Tên</h3>
+            <div class="name-options search-bar">
+              <input type="text" id="search-input-loc" placeholder="Nhập tên sản phẩm?">
+
+            </div>
+          </div>
+          <!-- Lọc theo hãng -->
+          <div class="filter-section">
+            <h3>Hãng</h3>
+            <div class="brand-options">
+              <button class="filter-btn " data-brand="samsung">Samsung</button>
+              <button class="filter-btn " data-brand="iphone">iPhone</button>
+              <button class="filter-btn " data-brand="xiaomi">Xiaomi</button>
+              <button class="filter-btn " data-brand="oppo">Oppo</button>
+              <button class="filter-btn " data-brand="vivo">Vivo</button>
+              <button class="filter-btn " data-brand="realme">Realme</button>
+              <button class="filter-btn " data-brand="honor">Honor</button>
+              <button class="filter-btn " data-brand="sony">Sony</button>
+            </div>
+          </div>
+
+          <!-- Lọc theo giá -->
+          <div class="filter-section">
+            <h3>Giá</h3>
+            <div class="price-range-container">
+              <div class="price-inputs">
+                <div class="price-input-group">
+                  <input type="text" id="price-min-input" class="price-input" placeholder="0" inputmode="numeric"
+                    pattern="\d*" data-min="0" data-max="100000000">
+                  <span class="price-unit">₫</span>
+                </div>
+                <span class="price-separator">-</span>
+                <div class="price-input-group">
+                  <input type="text" id="price-max-input" class="price-input" placeholder="100.000.000"
+                    inputmode="numeric" pattern="\d*" data-min="0" data-max="100000000">
+                  <span class="price-unit">₫</span>
+                </div>
+              </div>
+              <!--Thanh input range-->
+              <div class="range-slider-container">
+                <div class="range-slider-track" id="range-track"></div>
+                <input type="range" id="range-min" class="range-slider" min="0" max="100000000" step="100000" value="0">
+                <input type="range" id="range-max" class="range-slider" min="0" max="100000000" step="100000"
+                  value="100000000">
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button id="resetFilter">Bỏ chọn</button>
+            <button id="applyFilter">Áp dụng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nội dung chính -->
+      <div class="container">
+        <section class="products-section">
+          <h2>Sản phẩm nổi bật</h2>
+
+          <div class="products-grid" id="productsGrid">
+            <!-- Sản phẩm sẽ được thêm bằng JavaScript -->
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!--=============CHI TIẾT===============-->
+    <section class="product-section" id="productSection">
+
+      <div class="product-details-grid">
+        <div class="product-image-specs">
+          <div class="product-image-container">
+            <img src="" alt="" class="product-image">
+          </div>
+        </div>
+
+        <div class="product-options">
+          <div class="product-title">
+          </div>
+          <div class="product-price">
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">CPU:</span>
+            <span class="option-value" id="product-cpu-value"></span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">RAM:</span>
+            <span class="option-value" id="product-ram-value"></span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Camera:</span>
+            <span class="option-value" id="product-camera-value"></span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Dung lượng pin:</span>
+            <span class="option-value" id="product-pin-value"></span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Bộ nhớ:</span>
+            <span class="option-value" id="product-memory-value">
+            </span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Màu:</span>
+            <span class="option-value" id="product-color-value">
+            </span>
+          </div>
+
+          <div class="option-group">
+            <span class="option-label">Số lượng:</span>
+            <div class="quantity-control">
+              <button class="qty-button">-</button>
+              <input type="number" class="qty-input" value="1" min="1" readonly>
+              <button class="qty-button">+</button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="buy-now-button" id="toggleButton">Mua ngay</button>
+            <button class="add-to-cart-button">Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+
+    <!--=============THANH TOÁN===============-->
+    <section class="container payment-section" id="paymentSection">
+      <form class="payment-form layout-form" id="payment-form">
+        <h1 class="payment-title">Thanh toán</h1>
+
+        <div class="payment-grid">
+
+          <div class="order-summary">
+            <h2 class="order-title">Đơn hàng của bạn:</h2>
+
+            <div id="payment-item-list">
+            </div>
+
+            <div class="total-box">
+              <span class="total-label">Thành tiền:</span>
+              <span class="total-amount">0 VND</span>
+            </div>
+          </div>
+
+          <div class="payment-info">
+
+            <div class="payment-address-section">
+              <div class="payment-address-header">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Địa Chỉ Nhận Hàng</span>
+              </div>
+              <div class="payment-address-details-wrapper">
+                <div id="payment-address-details">
+                  <span class="no-address-warning">Vui lòng chọn hoặc thêm địa chỉ giao hàng.</span>
+                </div>
+                <button type="button" class="btn-link" id="payment-change-address-btn">Thay Đổi</button>
+              </div>
+            </div>
+            <div class="payment-methods">
+              <button class="payment-button cash" type="button"><i class="fa-solid fa-money-bill"></i> Cash</button>
+              <button class="payment-button visa" type="button"><i class="fa-brands fa-cc-visa"></i> Visa</button>
+              <button class="payment-button momo" type="button"><img
+                  src="../asset/Images/mini-app_design-guideline_branding-guide-2-2.webp" alt="Momo"
+                  class="momo-logo">Momo</button>
+            </div>
+            <div class="info" style="display:none">
+              <label for="card-name" class="info-label">Tên người chủ thẻ</label>
+              <input type="text" id="card-name" class="text-input" placeholder="Tên người chủ thẻ">
+              <label for="card-number" class="info-label">Số thẻ</label>
+              <input type="text" id="card-number" class="text-input" placeholder="Số thẻ">
+            </div>
+
+
+            <button class="buy-now-button-large">Mua ngay</button>
+          </div>
+        </div>
+      </form class="payment-form layout-form" id="payment-form">
+      <div class="bank-modal-overlay hidden-view" id="checkout-address-modal-overlay"></div>
+      <div class="bank-modal-overlay hidden-view" id="payment-confirm-overlay"></div>
+
+      <div class="bank-modal hidden-view" id="payment-confirm-modal" style="max-width: 500px;">
+        <h2 class="view-title">Xác Nhận Đơn Hàng</h2>
+        <hr>
+        <div class="confirm-modal-body">
+
+          <div class="confirm-group">
+            <strong>Khách hàng:</strong>
+            <span id="confirm-customer-name"></span>
+          </div>
+
+          <div class="confirm-group">
+            <strong>Giao đến:</strong>
+            <span id="confirm-delivery-address"></span>
+          </div>
+
+          <div class="confirm-group">
+            <strong>Sản phẩm:</strong>
+            <div id="confirm-product-list" class="confirm-product-list">
+            </div>
+          </div>
+
+          <div class="confirm-group">
+            <strong>Phương thức thanh toán:</strong>
+            <span id="confirm-payment-method"></span>
+          </div>
+
+          <div class="confirm-group" id="confirm-payment-info-group" style="display: none;">
+            <strong>Thông tin TT:</strong>
+            <span id="confirm-payment-info"></span>
+          </div>
+
+          <hr style="margin: 10px 0;">
+
+          <div class="confirm-group confirm-total">
+            <strong>Tổng tiền:</strong>
+            <span id="confirm-total-amount" class="total-amount" style="font-size: 1.2rem; color: #d70018;"></span>
+          </div>
+
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-link" id="confirm-cancel-btn">Hủy</button>
+          <button type="submit" class="btn-orange" id="confirm-submit-btn">Xác nhận</button>
+        </div>
+      </div>
+
+      <div class="bank-modal checkout-address-modal hidden-view" id="checkout-address-modal">
+
+        <div class="checkout-address-view" id="checkout-address-list-view">
+          <h2 class="view-title">Địa Chỉ Của Tôi</h2>
+          <button class="modal-close-btn" id="checkout-modal-close-btn">&times;</button>
+          <hr>
+
+          <div class="checkout-address-list" id="checkout-address-list-container">
+            <p class="address-empty-state">Không tìm thấy địa chỉ nào.</p>
+          </div>
+
+          <div class="checkout-address-actions">
+            <button type="button" class="btn-add-new-address" id="checkout-goto-add-new-btn">
+              <i class="fa-solid fa-plus"></i> Thêm Địa Chỉ Mới
+            </button>
+          </div>
+
+          <hr>
+          <div class="form-actions">
+            <button type="button" class="btn-link" id="checkout-modal-cancel-btn">Hủy</button>
+            <button type="button" class="btn-orange" id="checkout-modal-confirm-btn">Xác nhận</button>
+          </div>
+        </div>
+
+        <div class="checkout-address-view hidden-view" id="checkout-address-form-view">
+          <h2 class="view-title">Địa chỉ mới</h2>
+          <button class="modal-close-btn" id="checkout-modal-close-btn-form">&times;</button>
+          <hr>
+
+          <form class="bank-form" id="checkout-add-address-form">
+
+            <div class="form-group-stacked">
+              <label for="checkout-addr-specific"
+                style="font-weight: 600; font-size: 1.1rem; margin-bottom: 10px; display: block;">Địa chỉ cụ thể</label>
+              <textarea id="checkout-addr-specific"
+                placeholder="Nhập địa chỉ cụ thể (Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố)" required
+                rows="4"></textarea>
+            </div>
+
+            <div class="form-group-checkbox">
+              <input type="checkbox" id="checkout-addr-default">
+              <label for="checkout-addr-default">Đặt làm địa chỉ mặc định</label>
+            </div>
+
+            <hr>
+            <div class="form-actions">
+              <button type="button" class="btn-link" id="checkout-modal-back-btn">Trở Lại</button>
+              <button type="submit" class="btn-orange">Hoàn Thành</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!--=============LOGIN===============-->
+    <section class="page-login" id="login">
+      <form class="login-form layout-form" id="login-form">
+        <div class="form-heading">Đăng nhập</div>
+
+        <!--Tên đăng nhập-->
+        <div class="input-group">
+          <label class="label" for="username">Tên đăng nhập</label>
+          <input class="Ip" type="text" id="username" name="username" placeholder="Tên đăng nhập hoặc Email" required>
+          <p class="warning-user" style="color: red;
+              font-size: 0.7rem; font-weight: 600; display: none;">Tài khoản không tồn tại</p>
+        </div>
+
+        <!--Mật khẩu-->
+        <div class="input-group">
+          <label class="label" for="password">Mật khẩu</label>
+          <input class="Ip" type="password" id="password" name="password" placeholder="Mật khẩu" required>
+          <p class="warning-incorrect-password" style="color: red;
+              font-size: 0.7rem; font-weight: 600; display: none;">Sai mật khẩu</p>
+        </div>
+
+        <!--Button-->
+        <div class="button">
+          <button type="submit">Đăng nhập</button>
+        </div>
+
+        <!--Liên kết-->
+        <div class="form-actions">
+          <a href="#forgot" class="forgot-link">Quên mật khẩu?</a>
+          <a href="#register" class="register-link">Đăng ký</a>
+        </div>
+      </form>
+    </section>
+
+    <!--=============FORGOT===============-->
+    <section class="page-forgot hidden" id="forgot">
+      <form class="signin-form layout-form" id="form-forgot">
+        <div class="form-heading">Quên mật khẩu</div>
+
+        <div class="input-group">
+          <label class="label" for="forgot-email">Email đã đăng ký</label>
+          <input type="email" id="forgot-email" placeholder="Nhập email của bạn">
+          <p class="warning-email" style="color:red;display:none;">Email không hợp lệ hoặc chưa đăng ký</p>
+        </div>
+
+        <div class="input-group">
+          <label class="label" for="forgot-password">Mật khẩu mới</label>
+          <input type="password" id="forgot-password" placeholder="Nhập mật khẩu mới">
+        </div>
+
+        <div class="input-group">
+          <label class="label" for="forgot-confirm">Nhập lại mật khẩu</label>
+          <input type="password" id="forgot-confirm" placeholder="Nhập lại mật khẩu mới">
+          <p class="warning-pw" style="color:red;display:none;">Mật khẩu không khớp</p>
+        </div>
+
+        <div class="button">
+          <button type="button" id="btn-reset">Xác nhận</button>
+        </div>
+
+        <div class="button">
+          <button type="button" id="btn-back-login">← Quay lại đăng nhập</button>
+        </div>
+      </form>
+
+      <div class="thongbao hidden">
+        <h1 class="style"><i class="fa-solid fa-circle-check" style="color:#74C0FC;"></i>
+          Mật khẩu đã được thay đổi thành công
+        </h1>
+        <span class="loader"></span>
+      </div>
+    </section>
+
+    <!--=============REGISTER===============-->
+    <section class="page-register" id="register">
+      <!-- Bảng đăng kí -->
+      <form class="signin-form layout-form" id="form-register">
+        <div class="form-heading">Đăng ký</div>
+        <div class="input-group">
+          <!--Tên đăng nhập-->
+          <label class="label" for="fname"> Tên đăng nhập</label>
+          <input class="register-Ip" name="username" type="text" id="fname" placeholder="Nhập tên đăng nhập">
+          <p class="warning-user" style="color: red;
+                       font-size: 0.7rem; font-weight: 600; display: none;"></p>
+          <!--buộc người dùng nhập vào thì mới cho gửi form-->
+        </div>
+
+        <!--Email-->
+        <div class="input-group">
+          <label class="label" for="femail">Email</label>
+          <input class="register-Ip" name="email" type="email" id="femail" placeholder="Nhập Email">
+          <p class="warning-email" style="color: red;
+                       font-size: 0.7rem; font-weight: 600; display: none;">Email không hợp lệ</p>
+        </div>
+
+        <!--Mật khẩu-->
+        <div class="input-group">
+          <label class="label" for="fpassword">Mật khẩu</label>
+          <input class="register-Ip" name="password" type="password" id="fpassword" placeholder="Nhập Mật khẩu">
+        </div>
+        <div class="input-group">
+          <label class="label" for="fconfirm">Nhập lại mật khẩu</label>
+          <input class="register-Ip" name="confirmPw" type="password" id="fconfirm" placeholder="Nhập lại mật khẩu">
+          <p class="warning-pw" style="color: red;
+                      font-size: 0.7rem; font-weight: 600; display: none;">Mật khẩu không khớp</p>
+        </div>
+
+        <!--button-->
+        <div class="button">
+          <button>Xác nhận</button>
+        </div>
+      </form>
+
+      <!--Đăng kí thành công-->
+      <div class="thongbao hidden">
+        <h1 class="style"><i class="fa-solid fa-circle-check" style="color: #74C0FC;"></i>
+          Đăng ký thành công
+        </h1>
+        <span class="loader"></span>
+      </div>
+    </section>
+
+    <!--================PROFILE UESR===================-->
+    <section class="page-profile">
+      <section class="profile-container profile-style">
+        <aside class="profile-sidebar">
+          <div class="profile-sidebar-user">
+            <div class="user-avatar-icon">
+              <i class="fa-solid fa-user" id="sidebar-avatar-icon-default"></i>
+              <img src="" alt="" class="sidebar-avatar-img" style="display: none;">
+            </div>
+            <div class="user-info">
+              <span class="user-Name"></span>
+              <span><i class="fa-solid fa-pen"></i> Sửa hồ sơ</span>
+            </div>
+          </div>
+
+          <ul class="menu">
+            <li class="menu-category">
+              <i class="fa-solid fa-user"></i>
+              <span>Tài khoản của tôi</span>
+            </li>
+            <ul class="submenu">
+              <li class="active"><a href="#profile" id="nav-profile-link">Hồ Sơ</a></li>
+              <li><a href="#banking" id="nav-banking-link">Ngân Hàng</a></li>
+              <li><a href="#address" id="nav-address-link">Địa Chỉ</a></li>
+              <li><a href="#changepw" id="nav-changePw-link" ">Đổi mật khẩu</a></li>
+              <li><a href=" #history" id="nav-history-link">Lịch sử mua hàng</a></li>
+              <li> <button class="logout-btn">Đăng xuất</button> </li>
+            </ul>
+          </ul>
+        </aside>
+        <main class="profile-main-content">
+          <!--THÔNG TIN NGƯỜI DÙNG-->
+          <div class="profile-page-view" id="profile-view">
+            <h2>Hồ Sơ Của Tôi</h2>
+            <p>Quản lý thông tin hồ sơ để bảo mật tài khoản</p>
+            <hr>
+            <div class="form-and-avatar-wrapper">
+              <form class="input-user">
+                <div class="form-group">
+                  <label for="username">Tên đăng nhập</label>
+                  <input type="text" id="profile-username" value="" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="fullname">Tên</label>
+                  <input type="text" id="fullname" value="Nguyễn Trường Hiệp">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="profile-email" value="" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Số điện thoại</label>
+                  <input type="text" id="phone" placeholder="Thêm số điện thoại" value="0123456789">
+                </div>
+                <div class="form-group">
+                  <label>Giới tính</label>
+                  <div class="gender">
+                    <label><input type="radio" name="gender" value="Nam" checked> Nam</label>
+                    <label><input type="radio" name="gender" value="Nữ"> Nữ</label>
+                    <label><input type="radio" name="gender" value="Khác"> Khác</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="birthday">Ngày sinh</label>
+                  <input type="date" id="birthday" placeholder="dd/mm/yyyy">
+                </div>
+                <div class="form-group">
+                  <label></label>
+                  <button type="submit" class="btn-orange">Lưu</button>
+                </div>
+              </form>
+              <div class="avatar-upload-container">
+                <div class="avatar-placeholder">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <button type="button" class="btn-select-image">Chọn Ảnh</button>
+                <p>Dụng lượng file tối đa 1 MB</p>
+                <p>Định dạng: .JPEG, .PNG</p>
+              </div>
+            </div>
+          </div>
+
+          <!--NGÂN HÀNG-->
+          <div class="profile-page-view hidden-view" id="banking-view">
+            <div class="banking-header">
+              <h2>Tài Khoản Ngân Hàng Của Tôi</h2>
+              <button class="btn-orange" id="btn-open-cmnd-modal">+ Thêm Ngân Hàng Liên Kết</button>
+            </div>
+            <hr>
+
+            <div class="banking-empty-state" id="banking-empty">
+              <p>Bạn chưa có tài khoản ngân hàng.</p>
+            </div>
+
+            <div class="banking-list-container" id="banking-list">
+            </div>
+          </div>
+
+          <!--ĐỊA CHỈ-->
+          <div class="profile-page-view hidden-view" id="address-view">
+            <div class="address-header">
+              <h2>Địa Chỉ Của Tôi</h2>
+              <button class="btn-orange" id="btn-open-address-modal">+ Thêm Địa Chỉ Mới</button>
+            </div>
+            <hr>
+
+            <div class="address-empty-state" id="address-empty">
+              <p>Bạn chưa có địa chỉ.</p>
+            </div>
+
+            <div class="address-list-container" id="address-list">
+            </div>
+          </div>
+
+
+          <!--LỊCH SỬ MUA HÀNG-->
+          <div class="profile-page-view hidden-view" id="history-view">
+            <div class="history-header">
+              <h2>Lịch Sử Mua Hàng</h2>
+            </div>
+            <hr>
+
+            <!-- Trạng thái rỗng -->
+            <div class="history-empty-state" id="history-empty">
+              <i class="fa-solid fa-receipt" style="font-size: 60px; color: #ccc;"></i>
+              <p>Bạn chưa có đơn hàng nào.</p>
+              <a href="#home" class="btn-orange">Mua sắm ngay</a>
+            </div>
+
+            <!-- Danh sách đơn hàng -->
+            <div class="history-list-container" id="history-list">
+              <!-- Bảng lịch sử -->
+              <div class="history-table-wrapper">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>STT</th>
+                      <th>Mã đơn</th>
+                      <th>Sản phẩm</th>
+                      <th>Số lượng</th>
+                      <th>Giá trị</th>
+                      <th>Ngày mua</th>
+                      <th>Trạng thái</th>
+                      <th>Chi tiết</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-table-body">
+                    <!-- Dữ liệu sẽ được render bằng JS -->
+                  </tbody>
+                </table>
+
+
+              </div>
+            </div>
+
+            <!-- Modal Chi Tiết Đơn Hàng -->
+            <div class="history-modal-overlay hidden-view" id="history-modal-overlay"></div>
+            <div class="history-modal hidden-view" id="history-detail-modal">
+              <div class="history-modal-header">
+                <h3>Chi Tiết Đơn Hàng</h3>
+                <button class="history-modal-close" id="history-modal-close">&times;</button>
+              </div>
+              <hr>
+              <div class="history-modal-body" id="history-modal-body">
+                <!-- Nội dung chi tiết đơn hàng -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Đổi mật khẩu -->
+          <div class="profile-page-view" id="changepw-view">
+            <h2>Đổi mật khẩu</h2>
+            <p>Thay đổi mật khẩu để bảo mật tài khoản</p>
+            <hr>
+            <div class="form-and-avatar-wrapper">
+              <form class="change-user input-user">
+
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="changepw-email" value="" readonly>
+                </div>
+
+                <div class="form-group">
+                  <label for="password">Mật khẩu cũ</label>
+                  <input type="text" id="Opassword" placeholder="Nhập mật khẩu cũ">
+                </div>
+
+                <div class="form-group">
+                  <label for="password">Mật khẩu mới</label>
+                  <input type="text" id="Npassword" placeholder="Nhập mật khẩu mới">
+                </div>
+                <div class="form-group">
+                  <label for="password">Xác nhận mật khẩu</label>
+                  <input type="text" id="Cpassword" placeholder="Xác nhận">
+
+                </div>
+                <div class="form-group">
+                  <label></label>
+                  <button type="submit" class="btn-orange">Lưu</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </main>
+      </section>
+
+
+      <div class="bank-modal-overlay hidden-view" id="bank-modal-overlay"></div>
+
+      <div class="bank-modal hidden-view" id="cmnd-modal">
+        <h2 class="view-title">Thông Tin Người Dùng</h2>
+        <hr>
+        <form class="bank-form" id="cmnd-form">
+          <div class="form-group-stacked">
+            <label for="bank-fullname">Tên</label>
+            <input type="text" id="bank-fullname" placeholder="Tên" required>
+          </div>
+          <div class="form-group-stacked">
+            <label for="bank-cmnd">Số CMND</label>
+            <input type="text" id="bank-cmnd" placeholder="Số CMND" required maxlength="10" pattern="\d{10}">
+            <small id="cmnd-error" class="form-error">Vui lòng nhập đủ 10 số CMND.</small>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-link" id="cmnd-modal-back">TRỞ LẠI</button>
+            <button type="submit" class="btn-orange">Hoàn Thành</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bank-modal hidden-view" id="add-bank-modal">
+        <h2 class="view-title">Thêm Tài Khoản Ngân Hàng</h2>
+        <hr>
+        <form class="bank-form" id="add-bank-form">
+          <div class="form-group-stacked">
+            <label for="bank-name">Tên ngân hàng</label>
+            <select id="bank-name" required>
+              <option value="" disabled selected>Chọn ngân hàng</option>
+              <option value="sacombank">Sacombank</option>
+              <option value="vietcombank">Vietcombank</option>
+              <option value="agribank">Agribank</option>
+              <option value="vietinbank">Vietinbank</option>
+            </select>
+          </div>
+          <div class="form-group-stacked">
+            <label for="bank-account">Số tài khoản</label>
+            <input type="text" id="bank-account" placeholder="Số tài khoản" required>
+          </div>
+          <div class="form-group-stacked">
+            <label for="bank-holder-name">Tên đầy đủ (viết in hoa, không dấu)</label>
+            <input type="text" id="bank-holder-name" placeholder="Tên đầy đủ (viết in hoa, không dấu)" required>
+          </div>
+          <div class="form-group-checkbox">
+            <input type="checkbox" id="bank-default" checked>
+            <label for="bank-default">Đặt làm mặc định</label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-link" id="add-bank-modal-back">TRỞ LẠI</button>
+            <button type="submit" class="btn-orange">Hoàn Thành</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bank-modal hidden-view" id="add-address-modal">
+        <h2 class="view-title">Địa chỉ mới</h2>
+        <hr>
+        <form class="bank-form" id="add-address-form">
+
+          <div class="form-group-stacked">
+            <label for="addr-specific">Địa chỉ cụ thể</label>
+            <textarea id="addr-specific"
+              placeholder="Nhập địa chỉ cụ thể (Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố)"
+              required></textarea>
+          </div>
+
+          <div class="form-group-checkbox">
+            <input type="checkbox" id="addr-default">
+            <label for="addr-default">Đặt làm địa chỉ mặc định</label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-link" id="add-address-modal-back">TRỞ LẠI</button>
+            <button type="submit" class="btn-orange">Hoàn Thành</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section" id="cartDetailPage">
+      <div class="cart-detail-container">
+        <h1 class="cart-detail-title">Giỏ Hàng Của Bạn</h1>
+
+        <div class="cart-detail-header">
+          <div class="header-product">Sản phẩm</div>
+          <div class="header-price">Đơn giá</div>
+          <div class="header-quantity">Số lượng</div>
+          <div class="header-total">Thành tiền</div>
+          <div class="header-action">Thao tác</div>
+        </div>
+
+        <div class="cart-detail-list" id="cart-detail-list">
+        </div>
+
+        <div class="cart-detail-empty" id="cart-detail-empty" style="display: none;">
+          <p>Giỏ hàng của bạn đang trống.</p>
+          <a href="#home" class="btn-back-to-home">Tiếp tục mua sắm</a>
+        </div>
+
+        <div class="cart-detail-footer" id="cart-detail-footer">
+          <div class="cart-grand-total">
+            <span class="total-label">Tổng cộng:</span>
+            <span class="total-amount" id="cart-grand-total-amount">0₫</span>
+          </div>
+          <button class="cart-checkout-all-btn" id="cart-checkout-all-btn">Mua Ngay</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!--=============THANH BOT===============-->
+  <footer class="footer">
+    <div class="footer-logo">T1Phone</div>
+    <p>Copyrighted 2025 by iciii</p>
+    <div class="socials">
+      <i class="fa-brands fa-github"></i>
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-youtube"></i>
+    </div>
+  </footer>
+  <!--=============ALERT===============-->
+  <div id="alert-normal"></div>
+  <div id="confirm"></div>
+
+</body>
+
+</html>
